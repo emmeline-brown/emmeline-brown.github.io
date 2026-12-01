@@ -33,19 +33,26 @@ jobs:
         bundle config path vendor/bundle
         bundle install --jobs 4 --retry 3
         npm install -g mermaid.cli
+    - name: Build pull request preview
+      if: github.event_name == 'pull_request'
+      run: bundle exec jekyll build
+    - name: Upload pull request preview
+      if: github.event_name == 'pull_request'
+      uses: actions/upload-artifact@v4
+      with:
+        name: site-preview
+        path: _site
     - name: Setup deploy options
+      if: github.event_name == 'push'
       id: setup
       run: |
         git config --global user.name "GitHub Action"
         git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        if [[ ${GITHUB_REF} = refs/pull/*/merge ]]; then # pull request
-          echo "::set-output name=SRC_BRANCH::${GITHUB_HEAD_REF}"
-          echo "::set-output name=NO_PUSH::--no-push"
-        elif [[ ${GITHUB_REF} = refs/heads/* ]]; then # branch, e.g. master, source etc
-          echo "::set-output name=SRC_BRANCH::${GITHUB_REF#refs/heads/}"
-        fi
-        echo "::set-output name=DEPLOY_BRANCH::gh-pages"
-    - name: Deploy website 
-      run:  yes | bash bin/deploy --verbose ${{ steps.setup.outputs.NO_PUSH }}
-                    --src ${{ steps.setup.outputs.SRC_BRANCH }} 
-                    --deploy ${{ steps.setup.outputs.DEPLOY_BRANCH }} 
+        echo "SRC_BRANCH=${GITHUB_REF#refs/heads/}" >> "$GITHUB_OUTPUT"
+        echo "DEPLOY_BRANCH=gh-pages" >> "$GITHUB_OUTPUT"
+    - name: Deploy website
+      if: github.event_name == 'push'
+      run: |
+        yes | bash bin/deploy --verbose \
+          --src "${{ steps.setup.outputs.SRC_BRANCH }}" \
+          --deploy "${{ steps.setup.outputs.DEPLOY_BRANCH }}"
