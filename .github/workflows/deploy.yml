@@ -1,4 +1,5 @@
 name: Deploy
+# PR previews are built as artifacts for review.
 
 on:
   push:
