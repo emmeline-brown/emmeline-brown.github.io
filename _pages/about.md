@@ -18,6 +18,4 @@ I am a postdoctoral researcher at [Karolinska Institutet](https://ki.se/en), wor
 
 My broader research background spans medical image analysis, computational modelling and neurogenetics. During my PhD at University College London, I developed deep-learning and physics-informed approaches for retinal imaging, including synthetic vascular and retinal image generation and segmentation. Before this, I worked on genetic and bioinformatic studies in Parkinson's disease, including analysis of modifiers of LRRK2-associated disease.
 
-I am particularly interested in interdisciplinary methods that connect imaging, computation and clinically meaningful biological questions, and in developing robust and reusable tools for biomedical research.
-
 For more background, see my [Google Scholar profile](https://scholar.google.com/citations?user=vIX9nk8AAAAJ&hl=en). Please feel free to get in touch.
